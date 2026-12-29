@@ -2,7 +2,7 @@
 
 Review of the Angular application, test setup, Docker/nginx packaging, CI workflow, Kubernetes manifests, and repo hygiene.
 
-**Status (updated 2026-12-28):** ✅ **All 5 priorities completed.** Every item in Sections 1–6 has been implemented. Remaining verification: first CI container build (no local container runtime) and confirming the target cluster architecture (`amd64` assumed; see §5.3).
+**Status (updated 2026-12-29):** ✅ **All 5 priorities completed.** Every item in Sections 1–6 has been implemented. **Deployment was simplified on 2026-12-29:** the site is static, so the Docker/GHCR/Kubernetes pipeline was replaced with GitHub Pages (`.github/workflows/deploy.yaml`); Sections 5–6 below remain as the historical record of the container-based setup.
 
 | Command | Baseline (`30e92b1`) | Current |
 | --- | --- | --- |

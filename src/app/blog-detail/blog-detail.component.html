@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  @if (!loaded()) {
+    <p>Loading article...</p>
+  } @else if (blog(); as article) {
+    <article>
+      <p><a routerLink="/meta">&#8592; Back to all blog posts</a></p>
+      <h1>{{ article.title }}</h1>
+      <p class="text-muted">
+        By {{ article.author }} &middot; {{ article.theme }}
+        @if (article.sub_theme) {
+          &middot; {{ article.sub_theme }}
+        }
+      </p>
+
+      @for (part of article.blog_parts; track $index) {
+        @if (part.blob_url) {
+          <figure class="article-hero">
+            <img [src]="part.blob_url" [alt]="part.image_caption || article.title" class="img-fluid" />
+            @if (part.image_caption) {
+              <figcaption class="text-muted small">{{ part.image_caption }}</figcaption>
+            }
+          </figure>
+        }
+        @if (part.text) {
+          <p>{{ part.text }}</p>
+        }
+      }
+
+      @if (article.references.length > 0) {
+        <h2>References</h2>
+        <ul>
+          @for (reference of article.references; track $index) {
+            <li>{{ reference }}</li>
+          }
+        </ul>
+      }
+
+      @if (article.tags.length > 0) {
+        <p class="small text-muted">Tags: {{ article.tags.join(', ') }}</p>
+      }
+    </article>
+  } @else {
+    <h1>Article not found</h1>
+    <p>The requested article could not be found.</p>
+    <a routerLink="/meta">Back to all blog posts</a>
+  }
+</div>

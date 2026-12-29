@@ -1,0 +1,10 @@
+<div class="container">
+  <div class="text-center">
+    <h1>{{ title() }}</h1>
+    <p>
+      Essays, post-mortems and historical notes on {{ title() }}. For the complete index, visit the
+      <a routerLink="/meta">Meta</a> page.
+    </p>
+  </div>
+  <app-rps-blog-list [theme]="theme()" />
+</div>

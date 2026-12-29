@@ -1,1 +1,64 @@
-<p>Number of blogs: {{blogs.length}}</p>
+<div class="container mt-4">
+  <h1>Blog Posts</h1>
+
+  @if (!loadedBlogs() && !errorMessage()) {
+    <p>Loading blog posts...</p>
+  }
+  @if (errorMessage(); as message) {
+    <p class="text-danger" role="alert">{{ message }}</p>
+  }
+  @if (loadedBlogs()) {
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <p class="mb-0">Number of blogs: {{ blogs().length }}</p>
+      @if (themes().length > 2) {
+        <label>
+          <span class="visually-hidden">Filter by theme</span>
+          <select class="form-select d-inline-block w-auto" [value]="selectedTheme()" (change)="onThemeChange($event)">
+            @for (theme of themes(); track theme) {
+              <option [value]="theme">{{ theme }}</option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+
+    @if (filteredBlogs().length === 0) {
+      <p>No blog posts available yet.</p>
+    } @else {
+      <div class="row g-3">
+        @for (blog of filteredBlogs(); track blog.id ?? blog.title) {
+          <div class="col-md-6">
+            <article class="card h-100">
+              @if (blog.blob_url) {
+                <img
+                  [src]="blog.blob_url"
+                  [alt]="blog.image_caption || blog.title"
+                  class="card-img-top article-thumb"
+                  loading="lazy"
+                />
+              }
+              <div class="card-body">
+                <h2 class="card-title h5">
+                  @if (blog.id) {
+                    <a [routerLink]="['/blog', blog.id]">{{ blog.title }}</a>
+                  } @else {
+                    {{ blog.title }}
+                  }
+                </h2>
+                <p class="card-subtitle text-muted mb-2">
+                  {{ blog.author }} &middot; {{ blog.theme }}
+                  @if (blog.sub_theme) {
+                    &middot; {{ blog.sub_theme }}
+                  }
+                </p>
+                @if (blog.tags.length > 0) {
+                  <p class="card-text small text-muted">{{ blog.tags.join(', ') }}</p>
+                }
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

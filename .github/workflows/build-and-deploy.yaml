@@ -1,29 +1,54 @@
-name: Build and Deploy to Kubernetes
+name: Build and Push Image
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   packages: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-deploy:
+  verify:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up QEMU
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y qemu-user-static
-          docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-          # Validate that QEMU is registered
-          ls /proc/sys/fs/binfmt_misc/
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:ci
+
+      - name: Production build
+        run: npm run build -- --configuration=production
+
+  build-and-push:
+    needs: verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set image name
+        run: echo "IMAGE=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
 
       - name: Install Buildah
         run: |
@@ -32,12 +57,18 @@ jobs:
 
       - name: Log in to GitHub Container Registry
         run: |
-          buildah login -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }} ghcr.io
+          echo "${{ secrets.GITHUB_TOKEN }}" | buildah login -u "${{ github.actor }}" --password-stdin ghcr.io
 
+      # Native amd64 build (no privileged QEMU). If targeting arm64 nodes, use
+      # docker/setup-qemu-action and buildah bud --arch arm64 instead.
       - name: Build container image
         run: |
-          buildah bud --arch arm --os linux -f ./Dockerfile -t ghcr.io/caproni/rockpaperscienceui:latest .
+          buildah bud --arch amd64 --os linux -f ./Dockerfile \
+            -t "${IMAGE}:${{ github.sha }}" \
+            -t "${IMAGE}:latest" \
+            .
 
-      - name: Push image to GitHub Container Registry
+      - name: Push images to GitHub Container Registry
         run: |
-          buildah push ghcr.io/caproni/rockpaperscienceui:latest
+          buildah push "${IMAGE}:${{ github.sha }}"
+          buildah push "${IMAGE}:latest"

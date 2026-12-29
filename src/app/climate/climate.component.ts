@@ -1,15 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { BlogListComponent } from 'src/app/blog-list/blog-list.component';
 
 @Component({
-  selector: 'app-climate',
+  selector: 'app-rps-climate',
   templateUrl: './climate.component.html',
-  styleUrls: ['./climate.component.css']
+  styleUrls: ['./climate.component.css'],
+  imports: [BlogListComponent]
 })
-export class ClimateComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class ClimateComponent {
+  constructor() {}
 }

@@ -5,6 +5,10 @@ metadata:
   namespace: rock-paper-science
   labels:
     app: rock-paper-science-ui-app
+    app.kubernetes.io/name: rock-paper-science-ui
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/part-of: rock-paper-science
+    app.kubernetes.io/managed-by: kustomize
 spec:
   replicas: 1
   selector:
@@ -14,16 +18,53 @@ spec:
     metadata:
       labels:
         app: rock-paper-science-ui-app
+        app.kubernetes.io/name: rock-paper-science-ui
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/part-of: rock-paper-science
     spec:
       containers:
-      - name: rock-paper-science-ui-app
-        image: ghcr.io/caproni/rockpaperscienceui:${{ github.sha }}
-        ports:
-        - containerPort: 8080
-        resources:
-          requests:
-            cpu: "250m"
-            memory: "128Mi"
-          limits:
-            cpu: "500m"
-            memory: "256Mi"
+        - name: rock-paper-science-ui-app
+          image: ghcr.io/caproni/rockpaperscienceui:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_URL
+              value: 'https://bennett-family-api.azurewebsites.net/api'
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+          resources:
+            requests:
+              cpu: '250m'
+              memory: '128Mi'
+            limits:
+              cpu: '500m'
+              memory: '256Mi'
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}

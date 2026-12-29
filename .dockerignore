@@ -1,0 +1,15 @@
+.git
+.github
+.angular
+.venv
+node_modules
+dist
+coverage
+e2e
+k8s
+playwright-report
+test-results
+*.md
+.gitignore
+.dockerignore
+Dockerfile

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { NoPageComponent } from './no-page.component';
 
@@ -8,9 +9,9 @@ describe('NoPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NoPageComponent ]
-    })
-      .compileComponents();
+      imports: [NoPageComponent],
+      providers: [provideRouter([])]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(NoPageComponent);
     component = fixture.componentInstance;

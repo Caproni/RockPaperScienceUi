@@ -1,23 +1,20 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 import { Blog } from 'src/app/_models/blog/blog';
-import { environment } from 'src/environments/environment';
+import { ApiResponse } from 'src/app/_models/common/api-response';
+import { AppConfigService } from 'src/app/_services/app-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BlogCreateService {
+  private readonly http = inject(HttpClient);
+  private readonly config = inject(AppConfigService);
 
-  private baseUrl = environment.apiUrl;
-
-  constructor(
-    private http: HttpClient,
-  ) { }
-
-  createBlog(medium: Blog) {
-    const url = `${this.baseUrl}/createBlog`;
-    return this.http.post(url, medium);
+  createBlog(medium: Blog): Observable<ApiResponse<Blog>> {
+    const url = `${this.config.apiUrl}/createBlog`;
+    return this.http.post<ApiResponse<Blog>>(url, medium);
   }
-
 }

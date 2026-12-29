@@ -1,16 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { AlertService } from 'src/app/_services/alert.service';
 
 @Component({
   selector: 'app-rps-alert',
   templateUrl: './alert.component.html',
   styleUrls: ['./alert.component.css']
 })
-export class AlertWindowComponent implements OnInit {
+export class AlertWindowComponent {
+  private readonly alertService = inject(AlertService);
 
-  alerts: any[] = [];
+  readonly alerts = this.alertService.alerts;
 
-  constructor() { }
-
-  ngOnInit(): void { }
-
+  dismiss(id: string): void {
+    this.alertService.dismiss(id);
+  }
 }

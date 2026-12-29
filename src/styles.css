@@ -1,39 +1,53 @@
-html, body {
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
   height: 100%;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  font-family: Playfair, "Helvetica Neue", sans-serif;
+  font-family: 'Playfair Display', Georgia, 'Helvetica Neue', sans-serif;
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  flex: 1 0 auto;
+}
+
+.alert-container {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  pointer-events: none;
+}
+
+.alert-container app-rps-alert {
+  pointer-events: auto;
 }
 
 .footer {
-  font-family: Playfair, Helvetica Neue, sans-serif;
-  border-color: #333333;
-  position: relative;
-  padding: 10px;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 25px;
-  background-color: white;
-  color: white;
+  flex-shrink: 0;
+  border-top: 1px solid #dee2e6;
+  padding: 12px;
+  background-color: #f8f9fa;
+  color: #212529;
   text-align: center;
-  margin-bottom: 0;
+  margin: 0;
 }
 
-.wrapper {
-  min-height: 100%;
-  margin-bottom: -50px;
-}
-
-/* Apply a clearfix to the wrapper element */
-.wrapper:after {
-  content: "";
-  display: block;
-}
-
-/* Ensure the footer is always at the bottom of the page */
-.push {
-  height: 50px;
+.footer a {
+  color: #212529;
 }

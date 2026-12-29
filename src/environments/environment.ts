@@ -4,7 +4,9 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:4646/api',
+  // Same-origin dev API, served by the in-memory mock interceptor from posts/*.md.
+  // Serve /config.json or set API_URL to point at a real backend instead.
+  apiUrl: '/api'
 };
 
 /*

@@ -13,5 +13,6 @@ export interface Blog {
   tags: string[];
   references: string[];
   blob_url: string | null;
+  image_caption?: string | null;
   id: string | null;
 }

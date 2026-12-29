@@ -3,11 +3,18 @@ kind: Service
 metadata:
   name: rock-paper-science-ui-service
   namespace: rock-paper-science
+  labels:
+    app: rock-paper-science-ui-app
+    app.kubernetes.io/name: rock-paper-science-ui
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/part-of: rock-paper-science
+    app.kubernetes.io/managed-by: kustomize
 spec:
   selector:
     app: rock-paper-science-ui-app
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
       targetPort: 8080
   type: ClusterIP

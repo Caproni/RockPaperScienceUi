@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rock Paper Science">
+  <rect width="64" height="64" rx="14" fill="#14202c"/>
+  <g transform="rotate(-8 32 32)">
+    <path d="M19 11h21l9 9v32a2 2 0 0 1-2 2H21a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z" fill="#f5efe2"/>
+    <path d="M40 11v9h9" fill="#dfd0b0"/>
+  </g>
+  <path d="M8 48c0-8.5 6.5-14 14.5-14 7 0 12 4 13.5 9.5 1.5 5.5-1.5 9.5-6.5 9.5H15C11 53 8 51 8 48z" fill="#6f8597"/>
+  <path d="M13 46c2-5 6.5-8 11.5-8" stroke="#9bb0bf" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <g stroke="#c8a463" stroke-width="2.2" fill="none">
+    <ellipse cx="47" cy="22" rx="10" ry="4.5" transform="rotate(-28 47 22)"/>
+    <ellipse cx="47" cy="22" rx="10" ry="4.5" transform="rotate(32 47 22)"/>
+  </g>
+  <circle cx="47" cy="22" r="2.5" fill="#c8a463"/>
+</svg>

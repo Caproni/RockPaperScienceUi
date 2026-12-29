@@ -1,0 +1,52 @@
+<div class="blog-list">
+  <h2 class="blog-list-heading">Articles</h2>
+
+  @if (!loaded() && !errorMessage()) {
+    <p>Loading articles...</p>
+  }
+  @if (errorMessage(); as message) {
+    <p class="text-danger" role="alert">{{ message }}</p>
+  }
+  @if (loaded()) {
+    <p class="blog-list-count text-muted">Number of articles: {{ filteredBlogs().length }}</p>
+
+    @if (filteredBlogs().length === 0) {
+      <p>No articles in this category yet.</p>
+    } @else {
+      <div class="row g-3">
+        @for (blog of filteredBlogs(); track blog.id ?? blog.title) {
+          <div class="col-md-6">
+            <article class="card h-100">
+              @if (blog.blob_url) {
+                <img
+                  [src]="blog.blob_url"
+                  [alt]="blog.image_caption || blog.title"
+                  class="card-img-top article-thumb"
+                  loading="lazy"
+                />
+              }
+              <div class="card-body">
+                <h3 class="card-title h5">
+                  @if (blog.id) {
+                    <a [routerLink]="['/blog', blog.id]">{{ blog.title }}</a>
+                  } @else {
+                    {{ blog.title }}
+                  }
+                </h3>
+                <p class="card-subtitle text-muted mb-2">
+                  {{ blog.author }} &middot; {{ blog.theme }}
+                  @if (blog.sub_theme) {
+                    &middot; {{ blog.sub_theme }}
+                  }
+                </p>
+                @if (blog.tags.length > 0) {
+                  <p class="card-text small text-muted">{{ blog.tags.join(', ') }}</p>
+                }
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.angular/
+.venv/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+src/app/_data/sample-blogs.ts
+src/assets/
+recommendations.md

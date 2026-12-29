@@ -1,6 +1,6 @@
-export interface ApiResponse {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   message: string;
-  content: any[] | any;
-  exceptions: any[];
+  content: T;
+  exceptions: unknown[];
 }

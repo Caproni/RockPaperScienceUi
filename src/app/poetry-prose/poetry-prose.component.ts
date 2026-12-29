@@ -1,15 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { BlogListComponent } from 'src/app/blog-list/blog-list.component';
 
 @Component({
-  selector: 'app-poetry-prose',
+  selector: 'app-rps-poetry-prose',
   templateUrl: './poetry-prose.component.html',
-  styleUrls: ['./poetry-prose.component.css']
+  styleUrls: ['./poetry-prose.component.css'],
+  imports: [BlogListComponent]
 })
-export class PoetryProseComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class PoetryProseComponent {
+  constructor() {}
 }

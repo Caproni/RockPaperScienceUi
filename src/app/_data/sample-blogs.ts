@@ -3376,7 +3376,7 @@ export const sampleBlogs: Blog[] = [
         "image_caption": null
       },
       {
-        "text": "• Pod: the smallest deployable unit. One or more containers sharing a network namespace, IP address, and optional volumes. Pods are deliberately ephemeral; their IP addresses are not stable identities.\n• Deployment: declares a desired number of identical pods via a ReplicaSet and manages rolling updates and rollbacks. A new image tag triggers a controlled replacement rather than a mass restart.\n• Service: a stable virtual IP and DNS name that forwards traffic to a dynamic set of pods selected by labels. This is the answer to ephemeral pod IPs.\n• Ingress / Gateway API / OpenShift Route: HTTP(S) entry into the cluster, with host-based or path-based routing and optional edge TLS termination.\n• ConfigMap and Secret: configuration and sensitive values injected as environment variables or mounted files (with the important caveat that a plain Kubernetes Secret is base64-encoded, not encrypted at rest without additional measures).\n• Volumes and PersistentVolumeClaims: storage whose lifecycle can outlive a pod.\n• Probes: readinessProbe decides whether a pod should receive traffic; livenessProbe decides whether it should be restarted; startupProbe protects slow-starting applications from premature liveness failures.\n• Requests and limits: CPU and memory *requests* guide the scheduler and are used for HPA calculations; *limits* cap consumption and can trigger throttling or OOM kills.\n• HorizontalPodAutoscaler (HPA): adjusts replica count based on observed metrics; PodDisruptionBudget (PDB): limits how many pods voluntary disruptions such as node drains may take down at once.",
+        "text": "• Pod: the smallest deployable unit. One or more containers sharing a network namespace, IP address, and optional volumes. Pods are deliberately ephemeral; their IP addresses are not stable identities.\n• Deployment: declares a desired number of identical pods via a ReplicaSet and manages rolling updates and rollbacks. A new image tag triggers a controlled replacement rather than a mass restart.\n• Service: a stable virtual IP and DNS name that forwards traffic to a dynamic set of pods selected by labels. This is the answer to ephemeral pod IPs.\n• Ingress / Gateway API / OpenShift Route: HTTP(S) entry into the cluster, with host-based or path-based routing and optional edge TLS termination.\n• ConfigMap and Secret: configuration and sensitive values injected as environment variables or mounted files (with the important caveat that a plain Kubernetes Secret is base64-encoded, not encrypted at rest without additional measures).\n• Volumes and PersistentVolumeClaims: storage whose lifecycle can outlive a pod.\n• Probes: readinessProbe decides whether a pod should receive traffic; livenessProbe decides whether it should be restarted; startupProbe protects slow-starting applications from premature liveness failures.\n• Requests and limits: CPU and memory requests guide the scheduler and are used for HPA calculations; limits cap consumption and can trigger throttling or OOM kills.\n• HorizontalPodAutoscaler (HPA): adjusts replica count based on observed metrics; PodDisruptionBudget (PDB): limits how many pods voluntary disruptions such as node drains may take down at once.",
         "blob_url": null,
         "image_caption": null
       },
@@ -3391,7 +3391,7 @@ export const sampleBlogs: Blog[] = [
         "image_caption": null
       },
       {
-        "text": "Two mistakes from this repository's own history are worth flagging as warnings. First, an image tag of :latest is convenient for a default manifest but makes rollbacks and reproducibility impossible; CI should push an immutable :<commit-sha> tag and production should deploy that digest or SHA tag explicitly. Second, a literal ${{ github.sha }} inside a Kubernetes YAML file is *not* expanded by kubectl — GitHub Actions expressions only interpolate inside workflow files. Manifests and CI templates have different substitution rules, and confusing them produces a broken deployment.",
+        "text": "Two mistakes from this repository's own history are worth flagging as warnings. First, an image tag of :latest is convenient for a default manifest but makes rollbacks and reproducibility impossible; CI should push an immutable :<commit-sha> tag and production should deploy that digest or SHA tag explicitly. Second, a literal ${{ github.sha }} inside a Kubernetes YAML file is not expanded by kubectl — GitHub Actions expressions only interpolate inside workflow files. Manifests and CI templates have different substitution rules, and confusing them produces a broken deployment.",
         "blob_url": null,
         "image_caption": null
       },
@@ -3416,7 +3416,7 @@ export const sampleBlogs: Blog[] = [
         "image_caption": null
       },
       {
-        "text": "Cost and energy follow the same logic.Bin-packing many small workloads onto fewer nodes can reduce idle capacity, but the control plane, logging, monitoring, and over-generous CPU/memory *requests* consume resources of their own. Setting requests accurately from observed usage, using scale-to-zero where appropriate, and avoiding default \"big\" replicas are capacity decisions with direct financial and environmental consequences.",
+        "text": "Cost and energy follow the same logic.Bin-packing many small workloads onto fewer nodes can reduce idle capacity, but the control plane, logging, monitoring, and over-generous CPU/memory requests consume resources of their own. Setting requests accurately from observed usage, using scale-to-zero where appropriate, and avoiding default \"big\" replicas are capacity decisions with direct financial and environmental consequences.",
         "blob_url": null,
         "image_caption": null
       },
@@ -3426,7 +3426,7 @@ export const sampleBlogs: Blog[] = [
         "image_caption": null
       },
       {
-        "text": "There is a human dimension too. Declarative manifests invite review, code ownership, and GitOps-style workflows — but they also invite a false sense that the YAML *is* the system. The system is the YAML plus the cluster's current state plus the controllers plus the underlying nodes plus the people who respond when the reconciliation loop cannot converge. Good operations treat manifests as living hypotheses, verified by probes, dashboards, and deliberate failure testing.",
+        "text": "There is a human dimension too. Declarative manifests invite review, code ownership, and GitOps-style workflows — but they also invite a false sense that the YAML is the system. The system is the YAML plus the cluster's current state plus the controllers plus the underlying nodes plus the people who respond when the reconciliation loop cannot converge. Good operations treat manifests as living hypotheses, verified by probes, dashboards, and deliberate failure testing.",
         "blob_url": null,
         "image_caption": null
       },
@@ -3476,7 +3476,7 @@ export const sampleBlogs: Blog[] = [
         "image_caption": null
       },
       {
-        "text": "Virtual machines were an early answer: package an entire operating system with the app. That works, but a full guest OS for every service is heavy — gigabytes of disk, slow boots, a hypervisor boundary, and a patching burden for operating systems whose only job is to host one program. Containers take a different approach. They keep the host kernel and isolate *processes*, giving each application its own filesystem view, process tree, network namespace, and resource limits. The result is closer to a disciplined chroot with superpowers than to a virtual machine.",
+        "text": "Virtual machines were an early answer: package an entire operating system with the app. That works, but a full guest OS for every service is heavy — gigabytes of disk, slow boots, a hypervisor boundary, and a patching burden for operating systems whose only job is to host one program. Containers take a different approach. They keep the host kernel and isolate processes, giving each application its own filesystem view, process tree, network namespace, and resource limits. The result is closer to a disciplined chroot with superpowers than to a virtual machine.",
         "blob_url": null,
         "image_caption": null
       },

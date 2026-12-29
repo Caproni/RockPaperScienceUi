@@ -89,23 +89,26 @@ k8s/                  Namespace, Deployment, Service, Route, HPA, PDB, Kustomiza
 ## Container & CI/CD
 
 - **CI** (`.github/workflows/ci.yaml`): runs on pull requests and non-main pushes — `npm ci`, lint, unit tests, production build, e2e tests, and blocking `npm audit --omit=dev`.
-- **Image build** (`.github/workflows/build-and-deploy.yaml`): the `verify` job gates `build-and-push`, which builds a native `linux/amd64` image with Buildah and pushes both `:<commit-sha>` and `:latest` to GHCR. If you deploy to `arm64` nodes, switch the build to `docker/setup-qemu-action` + `--arch arm64`.
+- **Build, push and deploy** (`.github/workflows/build-and-deploy.yaml`): on pushes to `main` (or manual dispatch), the `verify` job gates `build-and-push`, which builds a native `linux/amd64` image with Buildah and pushes both `:<commit-sha>` and `:latest` to GHCR. The `deploy` job then substitutes the immutable `:<commit-sha>` tag into `k8s/deployment.yaml`, applies `k8s/` with Kustomize, and waits for `kubectl rollout status`. If you deploy to `arm64` nodes, switch the build to `docker/setup-qemu-action` + `--arch arm64`.
 - **Dockerfile**: multi-stage `node:24-alpine` → `nginxinc/nginx-unprivileged:stable-alpine` (UID 101), `npm ci`, `EXPOSE 8080`, `/healthz` healthcheck, and `docker-entrypoint.sh` for runtime config.
 
 ## Kubernetes / OpenShift deployment
 
-Apply all manifests with Kustomize (requires the OpenShift `Route` CRD):
+**Automated deployment:** add a repository secret `KUBE_CONFIG` containing a base64-encoded kubeconfig with permission to update resources in the `rock-paper-science` namespace. Every push to `main` then builds, pushes, and rolls out the new `:<commit-sha>` image automatically. Because the pod spec changes to a new immutable tag, Kubernetes creates a new ReplicaSet, pulls the new image on each node (`imagePullPolicy: IfNotPresent` is safe with unique SHA tags), waits for `/healthz` readiness, and terminates the old pods. If the GHCR package is private, create an `imagePullSecrets` entry named `ghcr-pull-secret` in the namespace.
+
+**Manual deployment / rollback:**
 
 ```bash
-kubectl apply -k k8s/
-```
-
-To deploy a specific immutable build pushed by CI:
-
-```bash
+# Deploy an immutable build (replace <commit-sha> with the pushed SHA)
 kubectl -n rock-paper-science set image deployment/rock-paper-science-ui-app \
   rock-paper-science-ui-app=ghcr.io/caproni/rockpaperscienceui:<commit-sha>
+kubectl -n rock-paper-science rollout status deployment/rock-paper-science-ui-app
+
+# Roll back to the previous ReplicaSet
+kubectl -n rock-paper-science rollout undo deployment/rock-paper-science-ui-app
 ```
+
+**Important:** applying `k8s/` unchanged uses the `:latest` default in `k8s/deployment.yaml`. With `imagePullPolicy: IfNotPresent`, a node that already cached `:latest` will **not** pull a newly pushed `:latest` image, so always deploy an immutable SHA tag (automatically via CI or manually with `set image`).
 
 `k8s/pdb.yaml` sets `minAvailable: 1`; with `minReplicas: 1` this blocks voluntary node drains, so raise the HPA/deployment `minReplicas` to 2 for high availability.
 

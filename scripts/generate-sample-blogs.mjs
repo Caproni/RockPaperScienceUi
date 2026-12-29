@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const postsDir = 'posts';
-const outFile = 'src/app/_data/sample-blogs.ts';
+const outFile = 'src/assets/blogs.json';
 
 function unquote(value) {
   const trimmed = value.trim();
@@ -106,12 +106,13 @@ const blogs = collectMarkdown(postsDir)
     };
   });
 
-const output = `// Auto-generated from posts/*.md by scripts/generate-sample-blogs.mjs. Do not edit manually.
-import { Blog } from 'src/app/_models/blog/blog';
+const response = {
+  success: true,
+  message: 'ok',
+  content: blogs,
+  exceptions: []
+};
 
-export const sampleBlogs: Blog[] = ${JSON.stringify(blogs, null, 2)};
-`;
-
-mkdirSync('src/app/_data', { recursive: true });
-writeFileSync(outFile, output);
-console.log(`Generated ${blogs.length} sample blog posts in ${outFile}`);
+mkdirSync('src/assets', { recursive: true });
+writeFileSync(outFile, JSON.stringify(response));
+console.log(`Generated ${blogs.length} static blog posts in ${outFile}`);

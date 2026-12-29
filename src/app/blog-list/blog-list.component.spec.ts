@@ -3,7 +3,6 @@ import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 
-import { environment } from 'src/environments/environment';
 import { BlogListComponent } from './blog-list.component';
 
 describe('BlogListComponent', () => {
@@ -53,7 +52,7 @@ describe('BlogListComponent', () => {
     fixture.componentRef.setInput('theme', 'biology');
     fixture.detectChanges();
 
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: true,
       message: 'ok',
       content: articles,
@@ -71,7 +70,7 @@ describe('BlogListComponent', () => {
     fixture.componentRef.setInput('theme', 'poetry-prose');
     fixture.detectChanges();
 
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: true,
       message: 'ok',
       content: articles,

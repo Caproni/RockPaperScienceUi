@@ -26,7 +26,7 @@ describe('PoetryProseComponent', () => {
 
   it('should create and show the poem with a poetry-prose article list', () => {
     httpMock
-      .expectOne((req) => req.url.endsWith('/readBlog'))
+      .expectOne((req) => req.url.endsWith('/assets/blogs.json'))
       .flush({
         success: true,
         message: 'ok',

@@ -38,7 +38,7 @@ Open `http://localhost:4200/`. In development, the API base URL defaults to the 
 
 ## API configuration
 
-`AppConfigService` loads `/config.json` before bootstrap via `provideAppInitializer` and falls back to the build-time `environment.apiUrl`. The deploy workflow copies `src/config.json` (the production API base URL) into the published site; edit that file to target a different backend. Local `ng serve` deliberately does not serve `/config.json`, so the dev mock API remains active. Ensure the API's CORS policy permits requests from your deployed origin.
+All published articles are served as a **static JSON file** (`src/assets/blogs.json`), generated from `posts/*.md` by `npm run content:generate` (automatically run before `npm start` and `npm run build`). `BlogReadService` fetches `/assets/blogs.json`, so the public site requires **no backend API and no CORS configuration**. The create/update/delete services target `environment.apiUrl` for a future authenticated authoring interface.
 
 ## API contract & authoring posts
 
@@ -48,7 +48,7 @@ All API responses use `ApiResponse<T>`:
 { "success": true, "message": "ok", "content": {}, "exceptions": [] }
 ```
 
-Endpoints (prefixed with `API_URL`):
+The public site reads static `/assets/blogs.json` instead of these endpoints. Endpoints (prefixed with `environment.apiUrl`) for future authoring tooling:
 
 | Method   | Endpoint                   | Purpose                                      |
 | -------- | -------------------------- | -------------------------------------------- |
@@ -75,7 +75,8 @@ src/app/
   app.routes.ts       Lazy-loaded route table
 playwright.config.ts  Playwright configuration
 e2e/                  Playwright specs
-src/config.json       Production API URL served as a static file
+posts/                Markdown articles + images (source of truth)
+src/assets/blogs.json Generated static article catalogue
 ```
 
 ## CI/CD and deployment
@@ -85,7 +86,7 @@ The site is a **static single-page application** deployed to **GitHub Pages** �
 - **CI** (`.github/workflows/ci.yaml`): on pull requests and non-main pushes — `npm ci`, lint, unit tests, production build, e2e tests, and blocking `npm audit --omit=dev`.
 - **Deploy** (`.github/workflows/deploy.yaml`): on pushes to `main` (or manual dispatch) — runs the same checks, builds the production bundle, and uploads `dist/RockPaperScienceUi/` to GitHub Pages. Each push replaces the previously published static files.
 
-**One-time setup:** in repository **Settings → Pages → Build and deployment**, set **Source: GitHub Actions** and save. No secrets or tokens are needed thereafter — every push to `main` deploys automatically. To serve a custom domain or a different API, configure the custom domain in Pages settings and edit `src/config.json`.
+**One-time setup:** in repository **Settings → Pages → Build and deployment**, set **Source: GitHub Actions** and save. No secrets or tokens are needed thereafter — every push to `main` deploys automatically. To serve a custom domain, configure it in Pages settings (and add a `CNAME` file at the site root if needed).
 
 ## Accessibility
 

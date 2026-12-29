@@ -4,17 +4,17 @@ import { Observable } from 'rxjs';
 
 import { Blog } from 'src/app/_models/blog/blog';
 import { ApiResponse } from 'src/app/_models/common/api-response';
-import { AppConfigService } from 'src/app/_services/app-config.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BlogCreateService {
   private readonly http = inject(HttpClient);
-  private readonly config = inject(AppConfigService);
+  private readonly baseUrl = environment.apiUrl;
 
   createBlog(medium: Blog): Observable<ApiResponse<Blog>> {
-    const url = `${this.config.apiUrl}/createBlog`;
+    const url = `${this.baseUrl}/createBlog`;
     return this.http.post<ApiResponse<Blog>>(url, medium);
   }
 }

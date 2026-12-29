@@ -26,7 +26,7 @@ describe('ClimateComponent', () => {
 
   it('should create and show climate articles', () => {
     httpMock
-      .expectOne((req) => req.url.endsWith('/readBlog'))
+      .expectOne((req) => req.url.endsWith('/assets/blogs.json'))
       .flush({
         success: true,
         message: 'ok',

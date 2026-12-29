@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { AppConfigService } from 'src/app/_services/app-config.service';
+import { environment } from 'src/environments/environment';
 import { ApiResponse } from 'src/app/_models/common/api-response';
 import { Blog } from 'src/app/_models/blog/blog';
 
@@ -11,10 +11,10 @@ import { Blog } from 'src/app/_models/blog/blog';
 })
 export class BlogUpdateService {
   private readonly http = inject(HttpClient);
-  private readonly config = inject(AppConfigService);
+  private readonly baseUrl = environment.apiUrl;
 
   updateBlog(id: string, patch: Partial<Blog>): Observable<ApiResponse<Blog>> {
-    const url = `${this.config.apiUrl}/updateBlog`;
+    const url = `${this.baseUrl}/updateBlog`;
     const params = new HttpParams().set('blog_id', id);
     return this.http.patch<ApiResponse<Blog>>(url, patch, { params });
   }

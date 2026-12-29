@@ -2,7 +2,6 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, catchError, map, Observable, shareReplay, tap, throwError } from 'rxjs';
 
-import { AppConfigService } from 'src/app/_services/app-config.service';
 import { ApiResponse } from 'src/app/_models/common/api-response';
 import { Blog } from 'src/app/_models/blog/blog';
 
@@ -11,7 +10,6 @@ import { Blog } from 'src/app/_models/blog/blog';
 })
 export class BlogReadService {
   private readonly http = inject(HttpClient);
-  private readonly config = inject(AppConfigService);
   private readonly contentSubject = new BehaviorSubject<Blog[]>([]);
 
   getBlog(): Blog[] {
@@ -19,7 +17,7 @@ export class BlogReadService {
   }
 
   readBlog(): Observable<Blog[]> {
-    const url = `${this.config.apiUrl}/readBlog`;
+    const url = '/assets/blogs.json';
     return this.http.get<ApiResponse<Blog[]>>(url).pipe(
       map((response) => {
         if (!response.success || !Array.isArray(response.content)) {

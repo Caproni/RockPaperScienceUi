@@ -26,7 +26,7 @@ describe('ComputingCodeComponent', () => {
 
   it('should create and show computing-and-code articles', () => {
     httpMock
-      .expectOne((req) => req.url.endsWith('/readBlog'))
+      .expectOne((req) => req.url.endsWith('/assets/blogs.json'))
       .flush({
         success: true,
         message: 'ok',

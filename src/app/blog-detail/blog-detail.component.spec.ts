@@ -4,7 +4,6 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
-import { environment } from 'src/environments/environment';
 import { BlogDetailComponent } from './blog-detail.component';
 
 describe('BlogDetailComponent', () => {
@@ -44,7 +43,7 @@ describe('BlogDetailComponent', () => {
 
   it('should render the requested article', () => {
     fixture.detectChanges();
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: true,
       message: 'ok',
       content: [article],
@@ -59,7 +58,7 @@ describe('BlogDetailComponent', () => {
 
   it('should show a not-found message for an unknown id', () => {
     fixture.detectChanges();
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: true,
       message: 'ok',
       content: [],

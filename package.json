@@ -5,6 +5,7 @@
     "ng": "ng",
     "content:generate": "node scripts/generate-sample-blogs.mjs",
     "prestart": "npm run content:generate",
+    "prebuild": "npm run content:generate",
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration=production",

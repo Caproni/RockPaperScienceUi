@@ -39,9 +39,6 @@ jobs:
       - name: Production build
         run: npm run build:prod
 
-      - name: Add runtime API config
-        run: cp src/config.json dist/RockPaperScienceUi/config.json
-
       - name: E2E tests
         run: npm run e2e
 

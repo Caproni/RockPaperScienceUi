@@ -3,7 +3,6 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
-import { environment } from 'src/environments/environment';
 import { MetaComponent } from './meta.component';
 
 describe('MetaComponent', () => {
@@ -51,7 +50,7 @@ describe('MetaComponent', () => {
 
   function flushBlogs(content: typeof sampleBlogs): void {
     fixture.detectChanges();
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: true,
       message: 'ok',
       content,
@@ -93,9 +92,7 @@ describe('MetaComponent', () => {
 
   it('should show an error message when the API request fails', () => {
     fixture.detectChanges();
-    httpMock
-      .expectOne(`${environment.apiUrl}/readBlog`)
-      .flush('Server error', { status: 500, statusText: 'Server Error' });
+    httpMock.expectOne(`/assets/blogs.json`).flush('Server error', { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
 
     expect(component.loadedBlogs()).toBeFalse();

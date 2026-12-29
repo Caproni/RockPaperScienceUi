@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { environment } from 'src/environments/environment';
 import { ApiResponse } from 'src/app/_models/common/api-response';
 import { Blog } from 'src/app/_models/blog/blog';
 import { BlogReadService } from './blog-read.service';
@@ -50,7 +49,7 @@ describe('BlogReadService', () => {
       expect(blogs).toEqual([sampleBlog]);
     });
 
-    const request = httpMock.expectOne(`${environment.apiUrl}/readBlog`);
+    const request = httpMock.expectOne(`/assets/blogs.json`);
     expect(request.request.method).toBe('GET');
     request.flush(response);
 
@@ -66,7 +65,7 @@ describe('BlogReadService', () => {
     };
 
     service.readBlog().subscribe();
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush(response);
+    httpMock.expectOne(`/assets/blogs.json`).flush(response);
 
     const blogs = service.getBlog();
     blogs.push(sampleBlog);
@@ -79,9 +78,7 @@ describe('BlogReadService', () => {
       error: (error: unknown) => expect(error).toBeTruthy()
     });
 
-    httpMock
-      .expectOne(`${environment.apiUrl}/readBlog`)
-      .flush('Server error', { status: 500, statusText: 'Server Error' });
+    httpMock.expectOne(`/assets/blogs.json`).flush('Server error', { status: 500, statusText: 'Server Error' });
 
     expect(service.getBlog()).toEqual([]);
   });
@@ -92,7 +89,7 @@ describe('BlogReadService', () => {
       error: (error: Error) => expect(error.message).toBe('Could not load blogs')
     });
 
-    httpMock.expectOne(`${environment.apiUrl}/readBlog`).flush({
+    httpMock.expectOne(`/assets/blogs.json`).flush({
       success: false,
       message: 'Could not load blogs',
       content: null,

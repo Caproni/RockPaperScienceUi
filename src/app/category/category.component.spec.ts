@@ -36,7 +36,7 @@ describe('CategoryComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Biology');
 
     httpMock
-      .expectOne((req) => req.url.endsWith('/readBlog'))
+      .expectOne((req) => req.url.endsWith('/assets/blogs.json'))
       .flush({
         success: true,
         message: 'ok',

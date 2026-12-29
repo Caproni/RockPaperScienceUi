@@ -85,7 +85,7 @@ The site is a **static single-page application** deployed to **GitHub Pages** �
 - **CI** (`.github/workflows/ci.yaml`): on pull requests and non-main pushes — `npm ci`, lint, unit tests, production build, e2e tests, and blocking `npm audit --omit=dev`.
 - **Deploy** (`.github/workflows/deploy.yaml`): on pushes to `main` (or manual dispatch) — runs the same checks, builds the production bundle, and uploads `dist/RockPaperScienceUi/` to GitHub Pages. Each push replaces the previously published static files.
 
-**One-time setup:** in repository Settings → Pages, set **Build and deployment → Source: GitHub Actions**. No secrets, tokens, or environment variables are needed. To serve a custom domain or a different API, configure the custom domain in Pages settings and edit `src/config.json`.
+**Setup:** no secrets, tokens, or manual Pages configuration are needed for a public repository — `actions/configure-pages@v5` uses `enablement: true` to enable Pages with the GitHub Actions build source on the first run. To serve a custom domain or a different API, configure the custom domain in Pages settings and edit `src/config.json`.
 
 ## Accessibility
 

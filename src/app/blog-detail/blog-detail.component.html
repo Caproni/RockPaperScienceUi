@@ -38,6 +38,15 @@
       @if (article.tags.length > 0) {
         <p class="small text-muted">Tags: {{ article.tags.join(', ') }}</p>
       }
+
+      <aside class="author-bio mt-4 p-3 border rounded">
+        <h2 class="h5">About the author</h2>
+        <p class="mb-2">
+          {{ article.author }} is a Principal Data Scientist offering consultancy in software development, data science and physics
+          simulation. More at
+          <a href="https://huginnmuninnresearch.com" rel="noopener noreferrer">Huginn // Muninn</a>.
+        </p>
+      </aside>
     </article>
   } @else {
     <h1>Article not found</h1>
